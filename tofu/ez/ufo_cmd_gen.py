@@ -99,12 +99,10 @@ def get_filter2d_sinos_cmd(tmpdir, sig_hor, sig_ver, nviews, w):
 def get_pre_cmd( ctset, pre_cmd, tmpdir):
     indir = make_inpaths(ctset[0], ctset[1])
     outdir = make_outpaths(tmpdir, ctset[1])
-    # add index to the name of the output directory with projections
-    # if enabled preprocessing is always the first step
-    outdir[2] = os.path.join(tmpdir, "proj-step1")
-    # we also must create this directory to format paths correctly
-    if not os.path.exists(outdir[2]):
-        os.makedirs(outdir[2])
+    # fmt_in_out_path() advances the proj-step counter, so subsequent
+    # steps read the preprocessed projections
+    _, tomo_out_pattern = fmt_in_out_path(tmpdir, ctset[0], EZVARS['inout']['tomo-dir']['value'])
+    outdir[2] = os.path.dirname(tomo_out_pattern)
     cmds = []
     for i, fol in enumerate(indir):
         in_pattern = os.path.join(fol, "*.tif")

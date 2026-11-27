@@ -18,7 +18,7 @@ from tofu.ez.ufo_cmd_gen import get_filter2d_sinos_cmd
 #from tofu.ez.find_axis_cmd_gen import evaluate_images_simp
 from tofu.ez.evaluate_sharpness import evaluate_metrics_360_olap_search
 from tofu.ez.Helpers.stitch_funcs import main_360sti_ufol_depth1, remove_dataset_tmp
-from tofu.ez.util import get_dims, get_fd_names, relpath_under_root
+from tofu.ez.util import get_dims, get_fd_names, relpath_under_root, reset_proj_steps
 from tofu.ez.ufo_cmd_gen import get_pre_cmd
 from tofu.ez.tofu_cmd_gen import fmt_pr_cmd
 
@@ -88,6 +88,8 @@ def find_overlap():
         if not os.path.exists(sin_tmp_dir):
             os.makedirs(sin_tmp_dir)
         print(f"Generating slices for ctset {index_dir}")
+        # restart the proj-step chain for this ctset
+        reset_proj_steps()
         e = 0
         if EZVARS_aux['find360olap']['doPR']['value']:
             e = make_sinos_PR(ctset, dirflats, dirdark, dirflats2, ax_range, sin_tmp_dir, scan_tmp_dir)
