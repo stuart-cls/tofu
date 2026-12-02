@@ -31,7 +31,7 @@ def parse_args():
 def RR_wide_sort(mws, mws2, snr, odir, fname):
     filt_sin_name = os.path.join(odir, os.path.split(fname)[1])
     im = read_image(fname).astype(np.float32)
-    im = remove_large_stripe(im, snr, mws2)
+    im = remove_large_stripe(im, size=mws2, snr=snr)
     im = remove_stripe_based_sorting(im, mws)
     imwrite(filt_sin_name, im.astype(np.float32))
 
